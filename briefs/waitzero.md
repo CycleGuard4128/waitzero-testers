@@ -17,14 +17,7 @@ your role — do not switch roles mid-test:
 
 ## Honest backend state (read before reporting "bugs")
 
-The server backend is NOT deployed yet (Cloudflare Workers migration built and
-CI-tested, go-live pending). Auth/onboarding screens should work; queue
-actions that need the server (join queue, call next, appointments) may fail
-with a network/server error. That failure is EXPECTED right now: report it
-once, with a screenshot and the exact error text, then move on to exploring
-every other screen you can reach. Do not burn your action budget retrying a
-server call more than twice. UI, layout, text, navigation and validation bugs
-are the real target of this run.
+Backend IS live: Cloudflare Worker https://waitzero-api.waitzero.workers.dev with D1 queue. Test every button, feature, flow, navigation, frontend and backend end-to-end like a real human tester, first screen to last screen. Server errors are real findings, report exact error + screenshot. Do not retry same server call more than twice.
 
 ## Accounts
 
@@ -72,6 +65,5 @@ are the real target of this run.
   persona uses it, tablet wasted space.
 - Empty states, loading states that never finish, and error messages that
   blame the user or say nothing useful are findings.
-- Report severity honestly: a server error from the undeployed backend is
-  "expected/blocked", not a blocker bug. A crash, a dead button, or a
+- Report severity honestly. A crash, a dead button, or a
   screen you cannot leave IS a blocker.
