@@ -22,7 +22,7 @@ if [ -n "${LLM_BASE_URL:-}" ]; then
       echo "llm_base_url is set: put the provider's model name in the model input, not '${MODEL:-}'" >&2
       return 1 ;;
   esac
-  export ANTHROPIC_BASE_URL="${LLM_BASE_URL%/}" ANTHROPIC_AUTH_TOKEN="$LLM_API_KEY" ANTHROPIC_API_KEY=""
+  export ANTHROPIC_BASE_URL="${LLM_BASE_URL%/}" ANTHROPIC_API_KEY="$LLM_API_KEY" ANTHROPIC_AUTH_TOKEN=""
   unset CLAUDE_CODE_OAUTH_TOKEN
   # Claude Code also sends small background requests (titles, summaries) to its
   # "haiku" slot: the provider only knows MODEL, so every slot uses it
